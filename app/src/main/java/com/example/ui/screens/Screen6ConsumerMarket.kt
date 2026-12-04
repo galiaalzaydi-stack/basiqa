@@ -42,9 +42,9 @@ import com.example.ui.components.CornerPalmFronds
 import com.example.ui.theme.*
 
 /**
- * SCREEN 6: Consumer Market (واحة - منتجات تمور)
+ * SCREEN 6: Consumer Market (باسقة - منتجات تمور)
  * Exact match to user design:
- * - Top header with palm logo, "واحة", "منتجات تمور"
+ * - Top header with palm logo, "باسقة", "منتجات تمور"
  * - 8 date varieties in 2 columns (name only, no prices, minimalist date fruit icon):
  *   الدقلة، الصعيدي، الحمراوي، المجهول، الخضراي، التاغيات، البستيان، الآبل
  * - Bottom section: "مناطق الإنتاج — خط التوريد" with stylized map showing routes
@@ -198,7 +198,7 @@ fun Screen6ConsumerMarket(
                 // Official Waha Logo (Palm tree above واحة text)
                 Image(
                     painter = painterResource(id = R.drawable.waha_logo),
-                    contentDescription = "شعار واحة",
+                    contentDescription = "شعار باسقة",
                     modifier = Modifier
                         .height(88.dp)
                         .aspectRatio(1f / 1.2f, matchHeightConstraintsFirst = true)
