@@ -90,7 +90,7 @@ fun ScreenFarmerDashboard(
                 ) {
                     Image(
                         painter = painterResource(id = R.drawable.waha_logo),
-                        contentDescription = "شعار واحة",
+                        contentDescription = "شعار باسقة",
                         modifier = Modifier
                             .height(36.dp)
                             .aspectRatio(1f / 1.2f, matchHeightConstraintsFirst = true),
