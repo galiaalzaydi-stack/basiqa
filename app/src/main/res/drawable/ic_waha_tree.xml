@@ -1,0 +1,68 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Ground line -->
+    <path
+        android:strokeColor="#23491E"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:pathData="M 32,94 L 76,94" />
+
+    <!-- Trunk -->
+    <path
+        android:fillColor="#23491E"
+        android:pathData="M 51,42 L 57,42 L 58,92 L 50,92 Z" />
+
+    <!-- Palm Fronds -->
+    <!-- Center top -->
+    <path
+        android:strokeColor="#23491E"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M 54,42 Q 54,20 54,14" />
+
+    <!-- Left High -->
+    <path
+        android:strokeColor="#23491E"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:pathData="M 54,42 Q 40,24 24,28" />
+
+    <!-- Right High -->
+    <path
+        android:strokeColor="#23491E"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:pathData="M 54,42 Q 68,24 84,28" />
+
+    <!-- Left Mid -->
+    <path
+        android:strokeColor="#23491E"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:pathData="M 54,42 Q 34,36 16,46" />
+
+    <!-- Right Mid -->
+    <path
+        android:strokeColor="#23491E"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:pathData="M 54,42 Q 74,36 92,46" />
+
+    <!-- Left Low -->
+    <path
+        android:strokeColor="#23491E"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:pathData="M 54,44 Q 40,48 26,60" />
+
+    <!-- Right Low -->
+    <path
+        android:strokeColor="#23491E"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:pathData="M 54,44 Q 68,48 82,60" />
+</vector>

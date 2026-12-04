@@ -1,0 +1,54 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- House Body -->
+    <!-- Walls and floor -->
+    <path
+        android:strokeColor="#1E431D"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M 13,24 L 13,38 L 35,38 L 35,24" />
+
+    <!-- Door / entrance -->
+    <path
+        android:strokeColor="#1E431D"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M 21,38 L 21,29 L 27,29 L 27,38" />
+
+    <!-- Pitched Roof -->
+    <path
+        android:strokeColor="#1E431D"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M 10,24 L 24,14 L 38,24" />
+
+    <!-- Leaf sprouting on roof -->
+    <!-- Leaf stem -->
+    <path
+        android:strokeColor="#1E431D"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:pathData="M 27,16 C 28,12 30,10 32,8" />
+
+    <!-- Leaf contour -->
+    <path
+        android:strokeColor="#1E431D"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M 32,8 C 26,8 24,13 28,17 C 33,18 36,15 32,8 Z" />
+
+    <!-- Leaf mid-vein -->
+    <path
+        android:strokeColor="#1E431D"
+        android:strokeWidth="2.0"
+        android:strokeLineCap="round"
+        android:pathData="M 28,14 L 32,10" />
+</vector>

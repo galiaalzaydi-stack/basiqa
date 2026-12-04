@@ -1,0 +1,53 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="40dp"
+    android:height="40dp"
+    android:viewportWidth="40"
+    android:viewportHeight="40">
+
+    <!-- Circle border -->
+    <path
+        android:strokeColor="#1E431D"
+        android:strokeWidth="2.0"
+        android:fillColor="#EBF4EB"
+        android:pathData="M 20,3 A 17,17 0 1 1 19.99,3 Z" />
+
+    <!-- Palm tree silhouette inside circle -->
+    <!-- Base -->
+    <path
+        android:strokeColor="#1E431D"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:pathData="M 15,31 L 25,31" />
+    <!-- Trunk -->
+    <path
+        android:strokeColor="#1E431D"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:pathData="M 20,30 L 20,18" />
+    <!-- Palm fronds arching -->
+    <path
+        android:strokeColor="#1E431D"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:pathData="M 20,18 C 17,13 13,12 9,13" />
+    <path
+        android:strokeColor="#1E431D"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:pathData="M 20,18 C 23,13 27,12 31,13" />
+    <path
+        android:strokeColor="#1E431D"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:pathData="M 20,18 C 16,17 12,19 9,23" />
+    <path
+        android:strokeColor="#1E431D"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:pathData="M 20,18 C 24,17 28,19 31,23" />
+    <path
+        android:strokeColor="#1E431D"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:pathData="M 20,18 L 20,10" />
+</vector>

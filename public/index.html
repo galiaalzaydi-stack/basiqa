@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>واحة • تمور الجفرة من المزرعة إلى المستهلك</title>
+  
+  <!-- PWA Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="واحة">
+  <meta name="theme-color" content="#2D5A27">
+  <meta name="description" content="تطبيق واحة - منظومة رقمية متكاملة لتمور الجفرة من المزرعة إلى المستهلك • جودة مضمونة • توصيل موثوق">
+  
+  <!-- Manifest & Icons -->
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/png" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/waha_logo.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="/icon-512.png">
+
+  <!-- Google Font Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #2D5A27;
+      --primary-dark: #1E431D;
+      --primary-light: #417A39;
+      --primary-container: #D8EAD2;
+      --on-primary: #FFFFFF;
+      --bg: #F5EFE6;
+      --bg-darker: #EBE3D7;
+      --surface: #FFFFFF;
+      --surface-variant: #F0ECE4;
+      --text: #1C1B1F;
+      --text-secondary: #61655E;
+      --border: #DDD6CA;
+      --gold: #C68A3C;
+      --gold-light: #FDF3E7;
+      --brown: #5C3D2E;
+      --danger: #BA1A1A;
+      --success: #2E7D32;
+      --shadow-sm: 0 2px 6px rgba(45, 90, 39, 0.08);
+      --shadow-md: 0 4px 14px rgba(45, 90, 39, 0.12);
+      --shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.16);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      font-family: 'Cairo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #192418;
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+      margin: 0;
+      padding: 0;
+      direction: rtl;
+    }
+
+    /* Desktop Phone Frame Mockup (430px centered like iPhone) */
+    .app-frame {
+      width: 100%;
+      max-width: 430px;
+      height: 100vh;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 60px rgba(0,0,0,0.6);
+    }
+
+    @media (min-width: 480px) {
+      .app-frame {
+        height: 94vh;
+        max-height: 920px;
+        border-radius: 46px;
+        border: 8px solid #2B332A;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255,255,255,0.08);
+      }
+    }
+
+    /* Top App Bar */
+    .header-bar {
+      padding: calc(var(--safe-top) + 10px) 16px 10px;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(45, 90, 39, 0.12);
+      z-index: 30;
+      flex-shrink: 0;
+    }
+
+    .header-logo-container {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .header-logo-img {
+      height: 38px;
+      width: auto;
+      object-fit: contain;
+      aspect-ratio: 1 / 1.2;
+    }
+
+    .header-title-text {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.3px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 18px;
+      position: relative;
+      transition: all 0.2s;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.92);
+      background: var(--primary-container);
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -4px;
+      left: -4px;
+      background: var(--danger);
+      color: white;
+      font-size: 10px;
+      font-weight: 800;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid white;
+    }
+
+    /* Screen Views Area */
+    .screens-viewport {
+      flex: 1;
+      position: relative;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 90px;
+    }
+
+    .screen {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      min-height: 100%;
+      padding: 16px;
+    }
+
+    .screen.active {
+      display: block;
+      opacity: 1;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Fixed Bottom Tab Bar */
+    .bottom-nav {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(45, 90, 39, 0.15);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 8px 10px calc(var(--safe-bottom) + 8px);
+      z-index: 50;
+    }
+
+    .nav-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 12px;
+      transition: all 0.2s;
+      flex: 1;
+    }
+
+    .nav-tab .tab-icon {
+      font-size: 20px;
+      line-height: 1;
+      transition: transform 0.2s;
+    }
+
+    .nav-tab.active {
+      color: var(--primary);
+    }
+
+    .nav-tab.active .tab-icon {
+      transform: scale(1.15);
+    }
+
+    .nav-tab.highlight {
+      background: var(--primary);
+      color: white;
+      border-radius: 16px;
+      padding: 6px 10px;
+    }
+
+    .nav-tab.highlight.active {
+      background: var(--primary-dark);
+      color: white;
+    }
+
+    /* Common Card Styles */
+    .card {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: var(--primary-container);
+      color: var(--primary-dark);
+    }
+
+    .badge.gold {
+      background: var(--gold-light);
+      color: var(--brown);
+    }
+
+    .badge.alert {
+      background: #FFEDD5;
+      color: #9A3412;
+    }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 13px 18px;
+      border-radius: 16px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(45, 90, 39, 0.25);
+      transition: all 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      box-shadow: none;
+    }
+
+    .btn-secondary:active {
+      background: var(--primary-container);
+    }
+
+    /* Screen 1: Home Specific */
+    .hero-home {
+      text-align: center;
+      padding: 24px 12px 16px;
+      background: linear-gradient(180deg, rgba(216, 234, 210, 0.45) 0%, rgba(245, 239, 230, 0) 100%);
+      border-radius: 24px;
+      margin-bottom: 16px;
+    }
+
+    .hero-logo-large {
+      height: 120px;
+      width: auto;
+      margin: 0 auto 10px;
+      display: block;
+      filter: drop-shadow(0 6px 14px rgba(45, 90, 39, 0.2));
+    }
+
+    .hero-tagline {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    .role-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .role-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .role-card:active {
+      transform: scale(0.98);
+      border-color: var(--primary);
+      background: #F9FBF8;
+    }
+
+    .role-icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: var(--primary-container);
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      flex-shrink: 0;
+    }
+
+    .role-info h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .role-info p {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Screen 6: Products Grid (8 Varieties) */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s;
+    }
+
+    .product-card:active {
+      transform: scale(0.97);
+    }
+
+    .product-img-box {
+      height: 110px;
+      background: #E8E0D2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product-details {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+
+    .product-origin {
+      font-size: 11px;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .product-price {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--brown);
+    }
+
+    .add-cart-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    /* Modal Sheet for Poster Grid & Checkout */
+    .sheet-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: flex-end;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .sheet-overlay.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .sheet-content {
+      background: var(--surface);
+      width: 100%;
+      border-radius: 28px 28px 0 0;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 20px 18px calc(var(--safe-bottom) + 24px);
+      transform: translateY(100%);
+      transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .sheet-overlay.active .sheet-content {
+      transform: translateY(0);
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .sheet-header h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    /* Calculator inputs */
+    .calc-slider-group {
+      margin-bottom: 16px;
+    }
+
+    .calc-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .calc-slider {
+      width: 100%;
+      height: 8px;
+      border-radius: 4px;
+      background: #D8EAD2;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Map Route representation */
+    .route-stepper {
+      position: relative;
+      padding-right: 28px;
+      margin: 16px 0;
+    }
+
+    .route-line {
+      position: absolute;
+      top: 14px;
+      bottom: 14px;
+      right: 11px;
+      width: 3px;
+      background: #D8EAD2;
+    }
+
+    .route-step {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .route-dot {
+      position: absolute;
+      right: -28px;
+      top: 2px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 3px solid #CCC;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+    }
+
+    .route-step.passed .route-dot {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: white;
+    }
+
+    .route-step.active .route-dot {
+      border-color: var(--gold);
+      background: var(--gold);
+      color: white;
+      box-shadow: 0 0 0 4px rgba(198, 138, 60, 0.25);
+    }
+
+    /* PWA Install Banner */
+    .pwa-banner {
+      background: #233A1F;
+      color: white;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .pwa-banner button {
+      background: var(--gold);
+      color: white;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Main Mobile Container (430px iPhone Frame) -->
+  <div class="app-frame" id="appFrame">
+    
+    <!-- PWA Install Prompt Banner -->
+    <div id="pwaBanner" class="pwa-banner" style="display: none;">
+      <span>📱 ثبّت تطبيق واحة على هاتفك ليعمل كتطبيق أصلي</span>
+      <button onclick="triggerPwaInstall()">تثبيت</button>
+    </div>
+
+    <!-- Top Header Bar -->
+    <header class="header-bar">
+      <div class="header-logo-container" onclick="showScreen(1)">
+        <img src="/waha_logo_transparent.png" alt="شعار واحة" class="header-logo-img">
+        <span class="header-title-text" id="headerTitle">واحة</span>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" onclick="openPosterGrid()" title="شبكة الشاشات الـ 9">
+          📑
+        </button>
+        <button class="icon-btn" onclick="openCart()" title="سلة المشتريات">
+          🛒
+          <span class="cart-badge" id="cartCountBadge">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Scrollable Screens Viewport -->
+    <main class="screens-viewport" id="viewport">
+
+      <!-- ================= SCREEN 1: الرئيسية (Home & Role Selector) ================= -->
+      <section class="screen active" id="screen1">
+        <div class="hero-home">
+          <img src="/waha_logo_transparent.png" alt="واحة تمور الجفرة" class="hero-logo-large">
+          <h1 style="font-size: 26px; font-weight: 900; color: var(--primary);">واحة</h1>
+          <p class="hero-tagline">منظومة رقمية متكاملة لتمور الجفرة من المزرعة إلى المستهلك</p>
+          <div style="margin-top: 10px; display: flex; justify-content: center; gap: 8px;">
+            <span class="badge">🌴 85,000+ نخلة مسجلة</span>
+            <span class="badge gold">✨ فرز وجودة مضمونة</span>
+          </div>
+        </div>
+
+        <div style="font-size: 14px; font-weight: 800; color: var(--primary-dark); margin: 12px 0 8px;">
+          اختر واجهة الدخول:
+        </div>
+
+        <div class="role-grid">
+          <div class="role-card" onclick="showScreen(2)">
+            <div class="role-icon-box">👨‍🌾</div>
+            <div class="role-info">
+              <h3>مزارع النخيل</h3>
+              <p>سجل المزرعة، الحسابات المالية، حاسبة المحصول والطقس</p>
+            </div>
+            <div style="margin-right: auto; font-size: 18px; color: var(--primary);">←</div>
+          </div>
+
+          <div class="role-card" onclick="showScreen(6)">
+            <div class="role-icon-box">🛒</div>
+            <div class="role-info">
+              <h3>مستهلك التمور</h3>
+              <p>تسوق 8 أصناف فاخرة من تمور الجفرة مع توصيل مباشر</p>
+            </div>
+            <div style="margin-right: auto; font-size: 18px; color: var(--primary);">←</div>
+          </div>
+
+          <div class="role-card" onclick="showScreen(9)">
+            <div class="role-icon-box">🚚</div>
+            <div class="role-info">
+              <h3>سائق الشحن والتوزيع</h3>
+              <p>تتبع مسار شاحنات التبريد من واحات الجفرة إلى طرابلس</p>
+            </div>
+            <div style="margin-right: auto; font-size: 18px; color: var(--primary);">←</div>
+          </div>
+        </div>
+
+        <!-- Quick highlights -->
+        <div class="card" style="margin-top: 20px; background: #FAF7F2;">
+          <div style="display: flex; justify-content: space-around; text-align: center;">
+            <div>
+              <div style="font-size: 20px; font-weight: 800; color: var(--primary);">120+</div>
+              <div style="font-size: 11px; color: var(--text-secondary);">مزرعة معتمدة</div>
+            </div>
+            <div style="width: 1px; background: var(--border);"></div>
+            <div>
+              <div style="font-size: 20px; font-weight: 800; color: var(--brown);">8 أصناف</div>
+              <div style="font-size: 11px; color: var(--text-secondary);">تمور الجفرة</div>
+            </div>
+            <div style="width: 1px; background: var(--border);"></div>
+            <div>
+              <div style="font-size: 20px; font-weight: 800; color: var(--gold);">48 ساعة</div>
+              <div style="font-size: 11px; color: var(--text-secondary);">توصيل مبرد</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SCREEN 2: الملف الزراعي (Farmer Profile) ================= -->
+      <section class="screen" id="screen2">
+        <div class="card" style="display: flex; gap: 14px; align-items: center;">
+          <img src="/img_farmer_avatar.jpg" alt="المزارع" style="width: 72px; height: 72px; border-radius: 20px; object-fit: cover; border: 2px solid var(--primary);">
+          <div>
+            <div class="badge">مزارع معتمد لدى واحة</div>
+            <h2 style="font-size: 18px; font-weight: 800; margin-top: 4px;">حاج البشير الجفري</h2>
+            <p style="font-size: 12px; color: var(--text-secondary);">📍 واحة ودان - منطقة الجفرة</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size: 15px; font-weight: 800; color: var(--primary); margin-bottom: 12px;">🌴 إحصاء أشجار النخيل</h3>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div style="background: var(--surface-variant); padding: 10px; border-radius: 12px;">
+              <div style="font-size: 11px; color: var(--text-secondary);">دقلة نور ودان</div>
+              <div style="font-size: 16px; font-weight: 800; color: var(--primary);">450 نخلة</div>
+            </div>
+            <div style="background: var(--surface-variant); padding: 10px; border-radius: 12px;">
+              <div style="font-size: 11px; color: var(--text-secondary);">برني الجفرة</div>
+              <div style="font-size: 16px; font-weight: 800; color: var(--primary);">220 نخلة</div>
+            </div>
+            <div style="background: var(--surface-variant); padding: 10px; border-radius: 12px;">
+              <div style="font-size: 11px; color: var(--text-secondary);">صعيدي ذهبي</div>
+              <div style="font-size: 16px; font-weight: 800; color: var(--primary);">130 نخلة</div>
+            </div>
+            <div style="background: var(--surface-variant); padding: 10px; border-radius: 12px;">
+              <div style="font-size: 11px; color: var(--text-secondary);">أصناف أخرى</div>
+              <div style="font-size: 16px; font-weight: 800; color: var(--primary);">80 نخلة</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size: 15px; font-weight: 800; color: var(--primary); margin-bottom: 8px;">💧 جدول الري العضوي</h3>
+          <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 10px;">نظام الري بالتنقيط عبر الطاقة الشمسية - جدول دوري كل 5 أيام</p>
+          <div style="background: #EAF4E8; border-right: 4px solid var(--primary); padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 600;">
+            موعد الري القادم: غداً 06:00 صباحاً (3.5 ساعات)
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 10px;">
+          <button class="btn" onclick="showScreen(3)">📊 السجل المالي</button>
+          <button class="btn btn-secondary" onclick="showScreen(4)">🧮 الحاسبة الذكية</button>
+        </div>
+      </section>
+
+      <!-- ================= SCREEN 3: السجل المالي (Financials) ================= -->
+      <section class="screen" id="screen3">
+        <div class="card" style="background: linear-gradient(135deg, #2D5A27, #1E431D); color: white;">
+          <div style="font-size: 12px; opacity: 0.85;">صافي أرباح موسم 2026</div>
+          <div style="font-size: 28px; font-weight: 900; margin: 4px 0 10px;">58,300 <span style="font-size: 16px;">د.ل</span></div>
+          <div style="display: flex; justify-content: space-between; font-size: 12px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 8px;">
+            <span>📈 إجمالي الإيرادات: 84,500 د.ل</span>
+            <span>📉 المصروفات: 26,200 د.ل</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size: 15px; font-weight: 800; color: var(--primary); margin-bottom: 12px;">📋 سجل العمليات الأخيرة</h3>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 8px;">
+              <div>
+                <div style="font-weight: 700; font-size: 13px;">بيع دفعة دقلة نور (4 طن)</div>
+                <div style="font-size: 11px; color: var(--text-secondary);">12 سبتمبر 2026 • واحة ودان</div>
+              </div>
+              <div style="font-weight: 800; color: var(--success); font-size: 14px;">+72,000 د.ل</div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 8px;">
+              <div>
+                <div style="font-weight: 700; font-size: 13px;">صيانة شبكة الري بالطاقة الشمسية</div>
+                <div style="font-size: 11px; color: var(--text-secondary);">05 سبتمبر 2026</div>
+              </div>
+              <div style="font-weight: 800; color: var(--danger); font-size: 14px;">-3,200 د.ل</div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <div style="font-weight: 700; font-size: 13px;">صناديق كرتون تعبئة وتغليف (500 صندوق)</div>
+                <div style="font-size: 11px; color: var(--text-secondary);">28 أغسطس 2026</div>
+              </div>
+              <div style="font-weight: 800; color: var(--danger); font-size: 14px;">-2,500 د.ل</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SCREEN 4: الحاسبة الذكية (Smart Calculator) ================= -->
+      <section class="screen" id="screen4">
+        <div class="card">
+          <h2 style="font-size: 17px; font-weight: 800; color: var(--primary); margin-bottom: 4px;">🧮 حاسبة عائد النخيل التقديرية</h2>
+          <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 16px;">احسب العائد الاقتصادي المتوقع لمزرعتك بالجفرة بدقة فورية</p>
+
+          <div class="calc-slider-group">
+            <div class="calc-label-row">
+              <span>عدد أشجار النخيل المنتجة:</span>
+              <span id="palmCountVal" style="color: var(--primary);">200 نخلة</span>
+            </div>
+            <input type="range" class="calc-slider" id="palmSlider" min="20" max="1000" step="10" value="200" oninput="calculateYield()">
+          </div>
+
+          <div class="calc-slider-group">
+            <div class="calc-label-row">
+              <span>متوسط إنتاج النخلة (كجم):</span>
+              <span id="yieldVal" style="color: var(--primary);">65 كجم</span>
+            </div>
+            <input type="range" class="calc-slider" id="yieldSlider" min="30" max="120" step="5" value="65" oninput="calculateYield()">
+          </div>
+
+          <div class="calc-slider-group">
+            <div class="calc-label-row">
+              <span>سعر البيع المتوقع للكيلو (د.ل):</span>
+              <span id="priceVal" style="color: var(--primary);">16 د.ل</span>
+            </div>
+            <input type="range" class="calc-slider" id="priceSlider" min="8" max="35" step="1" value="16" oninput="calculateYield()">
+          </div>
+        </div>
+
+        <!-- Calculated Live Result Box -->
+        <div class="card" style="background: #FAF6F0; border: 1.5px solid #C68A3C;">
+          <h3 style="font-size: 14px; font-weight: 800; color: var(--brown); margin-bottom: 10px;">📊 النتائج التقديرية للموسم:</h3>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div style="background: white; padding: 10px; border-radius: 12px; border: 1px solid var(--border);">
+              <div style="font-size: 11px; color: var(--text-secondary);">إجمالي وزن المحصول</div>
+              <div style="font-size: 18px; font-weight: 800; color: var(--primary);" id="totalWeightResult">13.0 طن</div>
+            </div>
+            <div style="background: white; padding: 10px; border-radius: 12px; border: 1px solid var(--border);">
+              <div style="font-size: 11px; color: var(--text-secondary);">إجمالي الإيرادات</div>
+              <div style="font-size: 18px; font-weight: 800; color: var(--gold);" id="grossRevenueResult">208,000 د.ل</div>
+            </div>
+            <div style="background: white; padding: 10px; border-radius: 12px; border: 1px solid var(--border);">
+              <div style="font-size: 11px; color: var(--text-secondary);">تكاليف تشغيلية (30%)</div>
+              <div style="font-size: 16px; font-weight: 800; color: var(--danger);" id="costsResult">62,400 د.ل</div>
+            </div>
+            <div style="background: #EAF5E7; padding: 10px; border-radius: 12px; border: 1px solid var(--primary);">
+              <div style="font-size: 11px; color: var(--primary-dark); font-weight: 700;">صافي الربح المتوقع</div>
+              <div style="font-size: 18px; font-weight: 900; color: var(--success);" id="netProfitResult">145,600 د.ل</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SCREEN 5: الطقس وتنبيهات الواحات (Weather Alerts) ================= -->
+      <section class="screen" id="screen5">
+        <div class="card" style="background: linear-gradient(135deg, #376E30, #234D1F); color: white;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <span class="badge" style="background: rgba(255,255,255,0.25); color: white;">📍 الجفرة - ودان / هون</span>
+              <h2 style="font-size: 34px; font-weight: 900; margin-top: 6px;">34°م</h2>
+              <div style="font-size: 13px;">مشمس وجاف • رطوبة 18%</div>
+            </div>
+            <div style="font-size: 48px;">☀️</div>
+          </div>
+        </div>
+
+        <div class="card" style="border-right: 4px solid #C68A3C;">
+          <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 6px;">
+            <span class="badge alert">⚠️ تنبيه رياح القبلي</span>
+            <span style="font-size: 11px; color: var(--text-secondary);">اليوم - 14:00</span>
+          </div>
+          <p style="font-size: 13px; font-weight: 700; color: var(--text);">هبوب رياح جنوبية دافئة وجافة بسرعة 35 كم/س</p>
+          <p style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">توصية: تأمين أكياس حماية عراجين الدقلة، وتأجيل الرش الورقي لما بعد الغروب.</p>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size: 15px; font-weight: 800; color: var(--primary); margin-bottom: 10px;">📅 توقعات الواحات لـ 4 أيام</h3>
+          <div style="display: flex; justify-content: space-between; text-align: center;">
+            <div style="background: var(--surface-variant); padding: 8px 12px; border-radius: 12px; flex: 1; margin: 0 3px;">
+              <div style="font-size: 11px;">الثلاثاء</div>
+              <div style="font-size: 18px; margin: 4px 0;">🌤️</div>
+              <div style="font-weight: 800; font-size: 13px;">35°</div>
+            </div>
+            <div style="background: var(--surface-variant); padding: 8px 12px; border-radius: 12px; flex: 1; margin: 0 3px;">
+              <div style="font-size: 11px;">الأربعاء</div>
+              <div style="font-size: 18px; margin: 4px 0;">☀️</div>
+              <div style="font-weight: 800; font-size: 13px;">33°</div>
+            </div>
+            <div style="background: var(--surface-variant); padding: 8px 12px; border-radius: 12px; flex: 1; margin: 0 3px;">
+              <div style="font-size: 11px;">الخميس</div>
+              <div style="font-size: 18px; margin: 4px 0;">☀️</div>
+              <div style="font-weight: 800; font-size: 13px;">32°</div>
+            </div>
+            <div style="background: var(--surface-variant); padding: 8px 12px; border-radius: 12px; flex: 1; margin: 0 3px;">
+              <div style="font-size: 11px;">الجمعة</div>
+              <div style="font-size: 18px; margin: 4px 0;">🌤️</div>
+              <div style="font-weight: 800; font-size: 13px;">31°</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SCREEN 6: سوق التمور (Consumer Market - 8 Varieties) ================= -->
+      <section class="screen" id="screen6">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+          <div>
+            <h2 style="font-size: 20px; font-weight: 800; color: var(--primary);">سوق تمور الجفرة</h2>
+            <p style="font-size: 12px; color: var(--text-secondary);">8 أصناف ليبية أصيلة مباشرة من عراجين النخيل</p>
+          </div>
+          <span class="badge gold">موسم 2026</span>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+          <!-- Dynamically populated 8 varieties in JS -->
+        </div>
+      </section>
+
+      <!-- ================= SCREEN 7: تفاصيل الدقلة (Product Details) ================= -->
+      <section class="screen" id="screen7">
+        <div class="card" style="padding: 0; overflow: hidden;">
+          <img src="/img_deglet_dates.jpg" alt="دقلة نور الجفرة" style="width: 100%; height: 210px; object-fit: cover;">
+          <div style="padding: 16px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span class="badge">نخب أول ممتاز</span>
+              <span style="font-size: 12px; color: var(--text-secondary);">واحة ودان • الجفرة</span>
+            </div>
+            <h2 style="font-size: 22px; font-weight: 900; color: var(--primary); margin: 6px 0;">دقلة نور ودان الفاخرة</h2>
+            <div style="font-size: 20px; font-weight: 800; color: var(--brown); margin-bottom: 10px;">18.00 د.ل <span style="font-size: 13px; color: var(--text-secondary);">/ كجم</span></div>
+
+            <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 14px;">
+              تُعرف بسيدة التمور، قوام نصف جاف شفاف بلون عنبري عسلي معتدل الحلاوة، محصودة يدوياً من واحات الجفرة بدون أي إضافات كيميائية.
+            </p>
+
+            <div style="margin-bottom: 16px;">
+              <div style="font-size: 12px; font-weight: 700; margin-bottom: 6px;">اختر حجم العبوة:</div>
+              <div style="display: flex; gap: 8px;">
+                <button class="btn btn-secondary" style="flex: 1; padding: 8px;" onclick="selectPackaging(1, 18)">1 كجم (18 د.ل)</button>
+                <button class="btn btn-secondary" style="flex: 1; padding: 8px;" onclick="selectPackaging(5, 85)">5 كجم (85 د.ل)</button>
+                <button class="btn btn-secondary" style="flex: 1; padding: 8px;" onclick="selectPackaging(10, 160)">10 كجم (160 د.ل)</button>
+              </div>
+            </div>
+
+            <button class="btn" onclick="addToCartAndGoCheckout(1)">
+              🛒 إضافة للسلة ومتابعة الشراء
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SCREEN 8: إتمام الطلب (Checkout) ================= -->
+      <section class="screen" id="screen8">
+        <h2 style="font-size: 20px; font-weight: 800; color: var(--primary); margin-bottom: 12px;">إتمام الطلب والتوصيل</h2>
+
+        <div class="card">
+          <h3 style="font-size: 14px; font-weight: 800; margin-bottom: 10px;">📍 عنوان استلام الشحنة:</h3>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <input type="text" id="custName" placeholder="الاسم الكامل" value="محمد الطاهر الفيتوري" style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit;">
+            <input type="tel" id="custPhone" placeholder="رقم الهاتف للتوصيل" value="0912345678" style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit;">
+            <select id="custCity" style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit; background: white;">
+              <option value="tripoli">طرابلس وضواحيها (توصيل 15 د.ل)</option>
+              <option value="misrata">مصراتة (توصيل 20 د.ل)</option>
+              <option value="benghazi">بنغازي (توصيل 25 د.ل)</option>
+              <option value="jufra">الجفرة - استلام من المستودع (مجاني)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size: 14px; font-weight: 800; margin-bottom: 10px;">💳 طريقة الدفع المعتمدة:</h3>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <label style="display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; cursor: pointer;">
+              <input type="radio" name="paymentMethod" value="cod" checked> الدفع نقداً عند الاستلام
+            </label>
+            <label style="display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; cursor: pointer;">
+              <input type="radio" name="paymentMethod" value="tadavul"> بطاقة تداول / سداد / إدفع لي
+            </label>
+          </div>
+        </div>
+
+        <div class="card" style="background: #FDF9F3;">
+          <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px;">
+            <span>مجموع المنتجات:</span>
+            <span id="orderSubtotal">54.00 د.ل</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px;">
+            <span>أجور الشحن المبرد:</span>
+            <span>15.00 د.ل</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 16px; font-weight: 800; border-top: 1px solid var(--border); padding-top: 8px; color: var(--primary);">
+            <span>الإجمالي النهائي:</span>
+            <span id="orderGrandTotal">69.00 د.ل</span>
+          </div>
+        </div>
+
+        <button class="btn" onclick="submitOrder()">
+          ✅ تأكيد الطلب وحجز الشحنة
+        </button>
+      </section>
+
+      <!-- ================= SCREEN 9: لوحة السائق وتتبع الشحنة مع خريطة الجفرة - طرابلس ================= -->
+      <section class="screen" id="screen9">
+        <div class="card" style="display: flex; gap: 12px; align-items: center;">
+          <div style="font-size: 32px; background: var(--primary-container); width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center;">
+            🚚
+          </div>
+          <div>
+            <span class="badge">شاحنة تبريد تمور #TR-408</span>
+            <h3 style="font-size: 16px; font-weight: 800; margin-top: 2px;">الكابتن سالم المقرحي</h3>
+            <div style="font-size: 12px; color: var(--text-secondary);">حرارة الحاوية: 16°م • ممتازة</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <h3 style="font-size: 15px; font-weight: 800; color: var(--primary);">🗺️ مسار الشحن (الجفرة ← طرابلس)</h3>
+            <span class="badge" style="background: #E8F5E9; color: var(--success);">جاري التوصيل</span>
+          </div>
+
+          <!-- Interactive Stepper Route Map -->
+          <div class="route-stepper">
+            <div class="route-line"></div>
+
+            <div class="route-step passed">
+              <div class="route-dot">✓</div>
+              <div style="font-weight: 700; font-size: 13px;">نقطة الانطلاق: مزارع ودان / الجفرة</div>
+              <div style="font-size: 11px; color: var(--text-secondary);">تم التحميل والفرز الأولي • 07:00 ص</div>
+            </div>
+
+            <div class="route-step passed">
+              <div class="route-dot">✓</div>
+              <div style="font-weight: 700; font-size: 13px;">المحطة الأولى: هون</div>
+              <div style="font-size: 11px; color: var(--text-secondary);">استلام شحنات دقلة وبرني إضافية • 08:30 ص</div>
+            </div>
+
+            <div class="route-step passed">
+              <div class="route-dot">✓</div>
+              <div style="font-weight: 700; font-size: 13px;">المحطة الثانية: سوكنة</div>
+              <div style="font-size: 11px; color: var(--text-secondary);">فحص التبريد وختم الشحنة • 09:45 ص</div>
+            </div>
+
+            <div class="route-step active">
+              <div class="route-dot">●</div>
+              <div style="font-weight: 800; font-size: 13px; color: var(--gold);">طريق القريات / الشويرف (الموقع الحالي)</div>
+              <div style="font-size: 11px; color: var(--text-secondary);">السرعة: 80 كم/س • باقي 210 كم إلى طرابلس</div>
+            </div>
+
+            <div class="route-step">
+              <div class="route-dot">🏁</div>
+              <div style="font-weight: 700; font-size: 13px; color: var(--text-secondary);">الوجهة النهائية: مستودعات طرابلس</div>
+              <div style="font-size: 11px; color: var(--text-secondary);">الوصول المتوقع: 17:30 اليوم</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="background: #F9F7F2; text-align: center;">
+          <div style="font-size: 12px; color: var(--text-secondary);">رقم تتبع الشحنة المباشر:</div>
+          <div style="font-size: 20px; font-weight: 900; color: var(--primary); letter-spacing: 1px; margin: 4px 0;">WAHA-2026-8942</div>
+          <button class="btn" style="margin-top: 8px;" onclick="alert('جاري الاتصال بالسائق الكابتن سالم: 091-0000000')">📞 الاتصال المباشر بالسائق</button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Fixed Bottom Tab Bar -->
+    <nav class="bottom-nav">
+      <button class="nav-tab active" id="tab1" onclick="showScreen(1)">
+        <span class="tab-icon">🏠</span>
+        <span>الرئيسية</span>
+      </button>
+      <button class="nav-tab" id="tab2" onclick="showScreen(2)">
+        <span class="tab-icon">🌴</span>
+        <span>المزرعة</span>
+      </button>
+      <button class="nav-tab" id="tab6" onclick="showScreen(6)">
+        <span class="tab-icon">🛒</span>
+        <span>السوق</span>
+      </button>
+      <button class="nav-tab" id="tab9" onclick="showScreen(9)">
+        <span class="tab-icon">🚚</span>
+        <span>السائق</span>
+      </button>
+      <button class="nav-tab highlight" onclick="openPosterGrid()">
+        <span class="tab-icon">📑</span>
+        <span>الـ 9 شاشات</span>
+      </button>
+    </nav>
+
+    <!-- ================= MODAL SHEET: شبكة الـ 9 شاشات ================= -->
+    <div class="sheet-overlay" id="posterGridSheet" onclick="closePosterGrid(event)">
+      <div class="sheet-content" onclick="event.stopPropagation()">
+        <div class="sheet-header">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <img src="/waha_logo_transparent.png" alt="واحة" style="height: 32px;">
+            <div>
+              <h3>شبكة الشاشات الـ 9</h3>
+              <div style="font-size: 11px; color: var(--text-secondary);">تطبيق واحة • منظومة كاملة من المزرعة للمستهلك</div>
+            </div>
+          </div>
+          <button class="icon-btn" onclick="closePosterGrid()">✕</button>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div class="card" style="margin: 0; padding: 12px; cursor: pointer;" onclick="showScreen(1); closePosterGrid();">
+            <div style="font-size: 20px;">🏠</div>
+            <div style="font-weight: 800; font-size: 13px; color: var(--primary);">1. الرئيسية</div>
+            <div style="font-size: 11px; color: var(--text-secondary);">اختيار نوع الدخول والإحصاءات</div>
+          </div>
+
+          <div class="card" style="margin: 0; padding: 12px; cursor: pointer;" onclick="showScreen(2); closePosterGrid();">
+            <div style="font-size: 20px;">👨‍🌾</div>
+            <div style="font-weight: 800; font-size: 13px; color: var(--primary);">2. الملف الزراعي</div>
+            <div style="font-size: 11px; color: var(--text-secondary);">المزرعة، النخيل والري</div>
+          </div>
+
+          <div class="card" style="margin: 0; padding: 12px; cursor: pointer;" onclick="showScreen(3); closePosterGrid();">
+            <div style="font-size: 20px;">📊</div>
+            <div style="font-weight: 800; font-size: 13px; color: var(--primary);">3. السجل المالي</div>
+            <div style="font-size: 11px; color: var(--text-secondary);">الإيرادات وصافي الأرباح</div>
+          </div>
+
+          <div class="card" style="margin: 0; padding: 12px; cursor: pointer;" onclick="showScreen(4); closePosterGrid();">
+            <div style="font-size: 20px;">🧮</div>
+            <div style="font-weight: 800; font-size: 13px; color: var(--primary);">4. الحاسبة الذكية</div>
+            <div style="font-size: 11px; color: var(--text-secondary);">حساب العائد والإنتاج المباشر</div>
+          </div>
+
+          <div class="card" style="margin: 0; padding: 12px; cursor: pointer;" onclick="showScreen(5); closePosterGrid();">
+            <div style="font-size: 20px;">☀️</div>
+            <div style="font-weight: 800; font-size: 13px; color: var(--primary);">5. طقس الواحات</div>
+            <div style="font-size: 11px; color: var(--text-secondary);">درجات الحرارة والرياح والقبلي</div>
+          </div>
+
+          <div class="card" style="margin: 0; padding: 12px; cursor: pointer;" onclick="showScreen(6); closePosterGrid();">
+            <div style="font-size: 20px;">🛒</div>
+            <div style="font-weight: 800; font-size: 13px; color: var(--primary);">6. سوق 8 أصناف</div>
+            <div style="font-size: 11px; color: var(--text-secondary);">دقلة، برني، صعيدي، خضراوي...</div>
+          </div>
+
+          <div class="card" style="margin: 0; padding: 12px; cursor: pointer;" onclick="showScreen(7); closePosterGrid();">
+            <div style="font-size: 20px;">✨</div>
+            <div style="font-weight: 800; font-size: 13px; color: var(--primary);">7. تفاصيل الدقلة</div>
+            <div style="font-size: 11px; color: var(--text-secondary);">الوزن والعبوات والمواصفات</div>
+          </div>
+
+          <div class="card" style="margin: 0; padding: 12px; cursor: pointer;" onclick="showScreen(8); closePosterGrid();">
+            <div style="font-size: 20px;">💳</div>
+            <div style="font-weight: 800; font-size: 13px; color: var(--primary);">8. إتمام الطلب</div>
+            <div style="font-size: 11px; color: var(--text-secondary);">بيانات التوصيل والدفع</div>
+          </div>
+
+          <div class="card" style="margin: 0; padding: 12px; cursor: pointer; grid-column: span 2;" onclick="showScreen(9); closePosterGrid();">
+            <div style="font-size: 20px;">🚚</div>
+            <div style="font-weight: 800; font-size: 13px; color: var(--primary);">9. تتبع الشاحنة وخريطة الجفرة - طرابلس</div>
+            <div style="font-size: 11px; color: var(--text-secondary);">تتبع مباشر للشاحنة عبر ودان، هون، سوكنة وصولاً للعاصمة</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= MODAL SHEET: سلة التسوق ================= -->
+    <div class="sheet-overlay" id="cartSheet" onclick="closeCart(event)">
+      <div class="sheet-content" onclick="event.stopPropagation()">
+        <div class="sheet-header">
+          <h3>🛒 سلة المشتريات</h3>
+          <button class="icon-btn" onclick="closeCart()">✕</button>
+        </div>
+
+        <div id="cartItemsList" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px;">
+          <!-- Populated in JS -->
+        </div>
+
+        <div style="background: var(--surface-variant); padding: 12px; border-radius: 14px; margin-bottom: 14px;">
+          <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 800;">
+            <span>المجموع الفرعي:</span>
+            <span id="cartSubtotalText">0.00 د.ل</span>
+          </div>
+        </div>
+
+        <button class="btn" onclick="goToCheckoutFromCart()">
+          متابعة الشراء وإتمام الطلب ←
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- JavaScript Logic -->
+  <script>
+    // 8 Authentic Date Varieties of Al-Jufra
+    const DATE_PRODUCTS = [
+      { id: 1, name: "دقلة نور ودان الممتازة", origin: "واحة ودان", price: 18.00, icon: "🌴", img: "/img_deglet_dates.jpg", rating: "4.9" },
+      { id: 2, name: "برني الجفرة الفاخر", origin: "واحة هون", price: 14.00, icon: "🟤", img: "/img_deglet_dates.jpg", rating: "4.8" },
+      { id: 3, name: "صعيدي ودان الذهبي", origin: "واحة ودان", price: 16.00, icon: "✨", img: "/img_deglet_dates.jpg", rating: "4.7" },
+      { id: 4, name: "خضراوي هون الأصيل", origin: "واحة هون", price: 13.00, icon: "🟢", img: "/img_deglet_dates.jpg", rating: "4.6" },
+      { id: 5, name: "حلاوي سوكنة الملكي", origin: "واحة سوكنة", price: 15.00, icon: "🍯", img: "/img_deglet_dates.jpg", rating: "4.8" },
+      { id: 6, name: "رطب الجفرة الطازج", origin: "مزارع الجفرة", price: 20.00, icon: "☀️", img: "/img_deglet_dates.jpg", rating: "5.0" },
+      { id: 7, name: "خضري الواحات المجفف", origin: "واحة ودان", price: 12.00, icon: "🍂", img: "/img_deglet_dates.jpg", rating: "4.5" },
+      { id: 8, name: "مجدول الصحراء الفاخر", origin: "الجفرة", price: 32.00, icon: "👑", img: "/img_deglet_dates.jpg", rating: "4.9" }
+    ];
+
+    // Screen Titles
+    const SCREEN_TITLES = {
+      1: "واحة",
+      2: "الملف الزراعي",
+      3: "السجل المالي",
+      4: "الحاسبة الذكية",
+      5: "طقس الواحات",
+      6: "سوق التمور (8 أصناف)",
+      7: "تفاصيل الدقلة",
+      8: "إتمام الطلب",
+      9: "لوحة السائق والتتبع"
+    };
+
+    let currentScreen = 1;
+    let cart = [{ id: 1, name: "دقلة نور ودان الممتازة", price: 18.00, qty: 2 }, { id: 2, name: "برني الجفرة الفاخر", price: 14.00, qty: 1 }];
+    let deferredPrompt = null;
+
+    // Switch Screens with Smooth Animation
+    function showScreen(screenNum) {
+      currentScreen = screenNum;
+
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById(`screen${screenNum}`);
+      if (target) {
+        target.classList.add('active');
+        document.getElementById('viewport').scrollTop = 0;
+      }
+
+      // Update Header Title
+      document.getElementById('headerTitle').textContent = SCREEN_TITLES[screenNum] || "واحة";
+
+      // Update Bottom Nav
+      document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
+      const activeTab = document.getElementById(`tab${screenNum}`);
+      if (activeTab) activeTab.classList.add('active');
+    }
+
+    // Populate Market Products
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      grid.innerHTML = DATE_PRODUCTS.map(p => `
+        <div class="product-card" onclick="openProductDetail(${p.id})">
+          <div class="product-img-box">
+            <img src="${p.img}" alt="${p.name}">
+            <span style="position: absolute; top: 6px; right: 6px; background: rgba(0,0,0,0.6); color: white; padding: 2px 6px; border-radius: 8px; font-size: 10px; font-weight: bold;">⭐ ${p.rating}</span>
+          </div>
+          <div class="product-details">
+            <div class="product-title">${p.name}</div>
+            <div class="product-origin">📍 ${p.origin}</div>
+            <div class="product-footer">
+              <span class="product-price">${p.price.toFixed(2)} د.ل</span>
+              <button class="add-cart-btn" onclick="event.stopPropagation(); addToCart(${p.id})">+</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openProductDetail(id) {
+      showScreen(7);
+    }
+
+    // Cart Management
+    function addToCart(id) {
+      const prod = DATE_PRODUCTS.find(p => p.id === id);
+      if (!prod) return;
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: prod.id, name: prod.name, price: prod.price, qty: 1 });
+      }
+      updateCartUI();
+      // Visual feedback
+      const badge = document.getElementById('cartCountBadge');
+      badge.style.transform = 'scale(1.3)';
+      setTimeout(() => badge.style.transform = 'scale(1)', 200);
+    }
+
+    function addToCartAndGoCheckout(id) {
+      addToCart(id);
+      showScreen(8);
+    }
+
+    function updateCartUI() {
+      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cartCountBadge').textContent = totalCount;
+
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      document.getElementById('cartSubtotalText').textContent = subtotal.toFixed(2) + " د.ل";
+      document.getElementById('orderSubtotal').textContent = subtotal.toFixed(2) + " د.ل";
+      document.getElementById('orderGrandTotal').textContent = (subtotal + 15.00).toFixed(2) + " د.ل";
+
+      const list = document.getElementById('cartItemsList');
+      if (cart.length === 0) {
+        list.innerHTML = '<div style="text-align: center; color: var(--text-secondary); padding: 20px;">السلة فارغة حالياً</div>';
+      } else {
+        list.innerHTML = cart.map(item => `
+          <div style="display: flex; justify-content: space-between; align-items: center; background: white; padding: 10px; border-radius: 12px; border: 1px solid var(--border);">
+            <div>
+              <div style="font-weight: 700; font-size: 13px;">${item.name}</div>
+              <div style="font-size: 11px; color: var(--brown); font-weight: 800;">${item.price.toFixed(2)} د.ل × ${item.qty}</div>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <button onclick="changeQty(${item.id}, -1)" style="width: 26px; height: 26px; border: 1px solid var(--border); border-radius: 6px; background: white;">-</button>
+              <span style="font-weight: bold; font-size: 13px;">${item.qty}</span>
+              <button onclick="changeQty(${item.id}, 1)" style="width: 26px; height: 26px; border: 1px solid var(--border); border-radius: 6px; background: white;">+</button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== id);
+      }
+      updateCartUI();
+    }
+
+    function openCart() {
+      updateCartUI();
+      document.getElementById('cartSheet').classList.add('active');
+    }
+
+    function closeCart(e) {
+      document.getElementById('cartSheet').classList.remove('active');
+    }
+
+    function goToCheckoutFromCart() {
+      closeCart();
+      showScreen(8);
+    }
+
+    // Modal Sheet for 9 Screens Poster Grid
+    function openPosterGrid() {
+      document.getElementById('posterGridSheet').classList.add('active');
+    }
+
+    function closePosterGrid(e) {
+      document.getElementById('posterGridSheet').classList.remove('active');
+    }
+
+    // Interactive Yield Calculator (Screen 4)
+    function calculateYield() {
+      const palms = parseInt(document.getElementById('palmSlider').value, 10);
+      const yieldPerTree = parseInt(document.getElementById('yieldSlider').value, 10);
+      const price = parseInt(document.getElementById('priceSlider').value, 10);
+
+      document.getElementById('palmCountVal').textContent = `${palms} نخلة`;
+      document.getElementById('yieldVal').textContent = `${yieldPerTree} كجم`;
+      document.getElementById('priceVal').textContent = `${price} د.ل`;
+
+      const totalKg = palms * yieldPerTree;
+      const totalTons = (totalKg / 1000).toFixed(1);
+      const gross = totalKg * price;
+      const expenses = Math.round(gross * 0.30);
+      const net = gross - expenses;
+
+      document.getElementById('totalWeightResult').textContent = `${totalTons} طن`;
+      document.getElementById('grossRevenueResult').textContent = gross.toLocaleString() + " د.ل";
+      document.getElementById('costsResult').textContent = expenses.toLocaleString() + " د.ل";
+      document.getElementById('netProfitResult').textContent = net.toLocaleString() + " د.ل";
+    }
+
+    function selectPackaging(kg, price) {
+      alert(`تم اختيار عبوة ${kg} كجم بسعر ${price} د.ل`);
+    }
+
+    function submitOrder() {
+      const name = document.getElementById('custName').value;
+      alert(`🎉 شكراً لك يا ${name}! تم استلام طلبك وتأكيد الشحنة بنجاح.\nكود التتبع المباشر: WAHA-2026-8942`);
+      showScreen(9); // Take them to live driver tracking
+    }
+
+    // PWA Service Worker Registration & Install Handling
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then((reg) => console.log('Waha ServiceWorker registered successfully:', reg.scope))
+          .catch((err) => console.log('ServiceWorker registration error:', err));
+      });
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const banner = document.getElementById('pwaBanner');
+      if (banner) banner.style.display = 'flex';
+    });
+
+    function triggerPwaInstall() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then((choice) => {
+          if (choice.outcome === 'accepted') {
+            document.getElementById('pwaBanner').style.display = 'none';
+          }
+          deferredPrompt = null;
+        });
+      }
+    }
+
+    // Init App
+    renderProducts();
+    updateCartUI();
+    calculateYield();
+  </script>
+</body>
+</html>

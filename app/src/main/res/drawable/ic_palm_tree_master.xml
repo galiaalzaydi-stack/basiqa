@@ -1,0 +1,149 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+
+    <!-- Ground base bar -->
+    <path
+        android:strokeColor="#1E431D"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:pathData="M 32,112 L 88,112" />
+
+    <!-- Trunk segments (classic stacked date palm trunk) -->
+    <!-- Segment 1 (bottom) -->
+    <path
+        android:fillColor="#1E431D"
+        android:pathData="M 53,109 L 67,109 L 66.5,99 L 53.5,99 Z" />
+    <!-- Segment 2 -->
+    <path
+        android:fillColor="#1E431D"
+        android:pathData="M 53.8,97 L 66.2,97 L 65.8,87 L 54.2,87 Z" />
+    <!-- Segment 3 -->
+    <path
+        android:fillColor="#1E431D"
+        android:pathData="M 54.5,85 L 65.5,85 L 65,75 L 55,75 Z" />
+    <!-- Segment 4 -->
+    <path
+        android:fillColor="#1E431D"
+        android:pathData="M 55.2,73 L 64.8,73 L 64.2,63 L 55.8,63 Z" />
+    <!-- Segment 5 -->
+    <path
+        android:fillColor="#1E431D"
+        android:pathData="M 56,61 L 64,61 L 63.5,51 L 56.5,51 Z" />
+    <!-- Crown junction -->
+    <path
+        android:fillColor="#1E431D"
+        android:pathData="M 55,51 L 65,51 L 67,45 L 53,45 Z" />
+
+    <!-- Date clusters hanging under fronds -->
+    <path
+        android:fillColor="#1E431D"
+        android:pathData="M 51,49 C 48,51 46,55 48,59 C 50,61 54,58 53,53 Z" />
+    <path
+        android:fillColor="#1E431D"
+        android:pathData="M 69,49 C 72,51 74,55 72,59 C 70,61 66,58 67,53 Z" />
+
+    <!-- FRONDS (Solid filled, lush curved date palm fronds) -->
+
+    <!-- Frond 1: Central vertical frond pointing upward -->
+    <path
+        android:fillColor="#1E431D"
+        android:pathData="M 58.5,47 C 56,32 57,18 60,8 C 63,18 64,32 61.5,47 Z" />
+    <!-- Serrated pinnae along center frond -->
+    <path
+        android:fillColor="#1E431D"
+        android:pathData="M 59,12 L 53,16 L 59,20 L 52,24 L 59,28 L 53,33 L 59.5,37 Z" />
+    <path
+        android:fillColor="#1E431D"
+        android:pathData="M 61,12 L 67,16 L 61,20 L 68,24 L 61,28 L 67,33 L 60.5,37 Z" />
+
+    <!-- Frond 2: High Left arching upward and out -->
+    <path
+        android:fillColor="#1E431D"
+        android:pathData="M 57,45 C 52,28 38,18 20,20 C 30,26 44,32 55,47 Z" />
+    <!-- Pinnae leaflets on high left frond -->
+    <path
+        android:fillColor="#1E431D"
+        android:pathData="M 21,20 L 26,14 L 28,21 L 34,16 L 36,23 L 43,19 L 44,27 Z" />
+    <path
+        android:fillColor="#1E431D"
+        android:pathData="M 23,22 L 20,27 L 29,24 L 28,31 L 36,27 L 37,35 L 45,32 Z" />
+
+    <!-- Frond 3: High Right arching upward and out -->
+    <path
+        android:fillColor="#1E431D"
+        android:pathData="M 63,45 C 68,28 82,18 100,20 C 90,26 76,32 65,47 Z" />
+    <!-- Pinnae leaflets on high right frond -->
+    <path
+        android:fillColor="#1E431D"
+        android:pathData="M 99,20 L 94,14 L 92,21 L 86,16 L 84,23 L 77,19 L 76,27 Z" />
+    <path
+        android:fillColor="#1E431D"
+        android:pathData="M 97,22 L 100,27 L 91,24 L 92,31 L 84,27 L 83,35 L 75,32 Z" />
+
+    <!-- Frond 4: Mid Left arching horizontally -->
+    <path
+        android:fillColor="#1E431D"
+        android:pathData="M 56,46 C 47,34 30,32 10,38 C 24,44 42,44 55,48 Z" />
+    <!-- Pinnae leaflets on mid left frond -->
+    <path
+        android:fillColor="#1E431D"
+        android:pathData="M 11,38 L 18,31 L 19,39 L 27,33 L 28,41 L 37,37 L 38,44 Z" />
+    <path
+        android:fillColor="#1E431D"
+        android:pathData="M 12,39 L 10,47 L 20,42 L 20,50 L 30,44 L 32,51 L 42,46 Z" />
+
+    <!-- Frond 5: Mid Right arching horizontally -->
+    <path
+        android:fillColor="#1E431D"
+        android:pathData="M 64,46 C 73,34 90,32 110,38 C 96,44 78,44 65,48 Z" />
+    <!-- Pinnae leaflets on mid right frond -->
+    <path
+        android:fillColor="#1E431D"
+        android:pathData="M 109,38 L 102,31 L 101,39 L 93,33 L 92,41 L 83,37 L 82,44 Z" />
+    <path
+        android:fillColor="#1E431D"
+        android:pathData="M 108,39 L 110,47 L 100,42 L 100,50 L 90,44 L 88,51 L 78,46 Z" />
+
+    <!-- Frond 6: Low Left arching downward gracefully -->
+    <path
+        android:fillColor="#1E431D"
+        android:pathData="M 56,48 C 45,43 28,49 14,64 C 27,61 44,55 55,50 Z" />
+    <!-- Pinnae leaflets on low left frond -->
+    <path
+        android:fillColor="#1E431D"
+        android:pathData="M 14,64 L 20,55 L 23,62 L 31,54 L 33,61 L 43,54 Z" />
+    <path
+        android:fillColor="#1E431D"
+        android:pathData="M 16,65 L 17,73 L 26,67 L 29,74 L 38,66 L 41,72 Z" />
+
+    <!-- Frond 7: Low Right arching downward gracefully -->
+    <path
+        android:fillColor="#1E431D"
+        android:pathData="M 64,48 C 75,43 92,49 106,64 C 93,61 76,55 65,50 Z" />
+    <!-- Pinnae leaflets on low right frond -->
+    <path
+        android:fillColor="#1E431D"
+        android:pathData="M 106,64 L 100,55 L 97,62 L 89,54 L 87,61 L 77,54 Z" />
+    <path
+        android:fillColor="#1E431D"
+        android:pathData="M 104,65 L 103,73 L 94,67 L 91,74 L 82,66 L 79,72 Z" />
+
+    <!-- Frond 8: Bottom Drooping Left Frond -->
+    <path
+        android:fillColor="#1E431D"
+        android:pathData="M 56,50 C 44,52 33,64 22,80 C 31,74 44,64 55,52 Z" />
+    <path
+        android:fillColor="#1E431D"
+        android:pathData="M 23,80 L 23,71 L 31,74 L 33,67 L 42,70 L 44,62 Z" />
+
+    <!-- Frond 9: Bottom Drooping Right Frond -->
+    <path
+        android:fillColor="#1E431D"
+        android:pathData="M 64,50 C 76,52 87,64 98,80 C 89,74 76,64 65,52 Z" />
+    <path
+        android:fillColor="#1E431D"
+        android:pathData="M 97,80 L 97,71 L 89,74 L 87,67 L 78,70 L 76,62 Z" />
+</vector>

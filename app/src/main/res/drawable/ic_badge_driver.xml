@@ -1,0 +1,55 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- Circle background -->
+    <path
+        android:fillColor="#1E431D"
+        android:pathData="M 24,0 A 24,24 0 1,0 24,48 A 24,24 0 1,0 24,0 Z" />
+
+    <!-- Truck outline / body -->
+    <!-- Cargo Box outline -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M 12,17 L 27,17 L 27,31 L 12,31 Z" />
+
+    <!-- Cabin outline -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M 27,21 L 32,21 L 36,25 L 36,31 L 27,31" />
+
+    <!-- Cabin windshield / window -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M 29,23 L 32,23 L 34.5,26 L 29,26 Z" />
+
+    <!-- Circular emblem/steering wheel inside cargo box as in user's image -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.6"
+        android:pathData="M 19.5,24 A 3.8,3.8 0 1,0 19.5,23.99 Z" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.4"
+        android:strokeLineCap="round"
+        android:pathData="M 19.5,20.2 L 19.5,27.8 M 15.7,24 L 23.3,24" />
+
+    <!-- Wheels -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M 17,34 A 2.5,2.5 0 1,0 17,29 A 2.5,2.5 0 1,0 17,34 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M 31.5,34 A 2.5,2.5 0 1,0 31.5,29 A 2.5,2.5 0 1,0 31.5,34 Z" />
+</vector>

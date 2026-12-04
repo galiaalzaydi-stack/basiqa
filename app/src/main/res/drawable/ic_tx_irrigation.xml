@@ -1,0 +1,22 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="40dp"
+    android:height="40dp"
+    android:viewportWidth="40"
+    android:viewportHeight="40">
+
+    <!-- Water droplet -->
+    <path
+        android:strokeColor="#1E7A99"
+        android:strokeWidth="2.2"
+        android:strokeLineJoin="round"
+        android:fillColor="#E1F5FE"
+        android:pathData="M 20,6 C 20,6 12,16 12,21 C 12,25.4 15.6,29 20,29 C 24.4,29 28,25.4 28,21 C 28,16 20,6 20,6 Z" />
+
+    <!-- Wave ripples beneath -->
+    <path
+        android:strokeColor="#1E7A99"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M 8,34 C 11,32 14,32 17,34 C 20,36 23,36 26,34 C 29,32 32,32 35,34" />
+</vector>

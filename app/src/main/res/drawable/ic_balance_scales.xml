@@ -1,0 +1,62 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="40dp"
+    android:height="40dp"
+    android:viewportWidth="40"
+    android:viewportHeight="40">
+
+    <!-- Center vertical beam / pole -->
+    <path
+        android:strokeColor="#1E431D"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:pathData="M 20,8 L 20,33" />
+
+    <!-- Base stand -->
+    <path
+        android:strokeColor="#1E431D"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:pathData="M 14,33 L 26,33" />
+
+    <!-- Top pivot point -->
+    <path
+        android:fillColor="#1E431D"
+        android:pathData="M 18.5,8 C 18.5,7.2 19.2,6.5 20,6.5 C 20.8,6.5 21.5,7.2 21.5,8 C 21.5,8.8 20.8,9.5 20,9.5 C 19.2,9.5 18.5,8.8 18.5,8 Z" />
+
+    <!-- Horizontal cross beam -->
+    <path
+        android:strokeColor="#1E431D"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:pathData="M 9,13 L 31,13" />
+
+    <!-- Left pan strings -->
+    <path
+        android:strokeColor="#1E431D"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:pathData="M 9,13 L 5,23 M 9,13 L 13,23" />
+
+    <!-- Left pan dish -->
+    <path
+        android:strokeColor="#1E431D"
+        android:strokeWidth="2.0"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M 4,23 C 4,26.5 14,26.5 14,23 Z" />
+
+    <!-- Right pan strings -->
+    <path
+        android:strokeColor="#1E431D"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:pathData="M 31,13 L 27,23 M 31,13 L 35,23" />
+
+    <!-- Right pan dish -->
+    <path
+        android:strokeColor="#1E431D"
+        android:strokeWidth="2.0"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M 26,23 C 26,26.5 36,26.5 36,23 Z" />
+</vector>

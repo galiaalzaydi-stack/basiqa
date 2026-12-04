@@ -1,0 +1,6 @@
+{
+  "name": "واحة",
+  "description": "تطبيق واحة - من المزرعة إلى المستهلك • جودة مضمونة • توصيل موثوق • دعم 24/7",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
