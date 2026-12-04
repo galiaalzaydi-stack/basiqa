@@ -31,24 +31,24 @@ import com.example.R
 import com.example.ui.theme.*
 
 /**
- * Official Waha Logo with Palm Tree above Arabic text باسقة
- * Using the authentic official logo asset (assets/logo/waha_logo.png / R.drawable.basiqa_logo)
+ * Official basiqa Logo with Palm Tree above Arabic text باسقة
+ * Using the authentic official logo asset (assets/logo/basiqa_logo.png / R.drawable.basiqa_logo)
  * - Aspect ratio 1:1.2 (palm tree above text باسقة), centered
  * - Original colors #2D5A27 dark green
  * - Transparent background
  */
 @Composable
-fun WahaOfficialLogo(
+fun basiqaOfficialLogo(
     modifier: Modifier = Modifier,
     height: Dp = 40.dp
 ) {
     Image(
-        painter = painterResource(id = R.drawable.waha_logo),
+        painter = painterResource(id = R.drawable.basiqa_logo),
         contentDescription = "شعار باسقة",
         modifier = modifier
             .height(height)
             .aspectRatio(1f / 1.2f, matchHeightConstraintsFirst = true)
-            .testTag("waha_official_logo"),
+            .testTag("basiqa_official_logo"),
         contentScale = ContentScale.Fit
     )
 }
@@ -59,17 +59,17 @@ fun WahaOfficialLogo(
  * segmented trunk, and ground line base in #1E431D / #2D5A27.
  */
 @Composable
-fun WahaPalmIcon(
+fun basiqaPalmIcon(
     modifier: Modifier = Modifier,
     color: Color = OasisPrimary,
     size: Dp = 64.dp
 ) {
     Image(
-        painter = painterResource(id = R.drawable.waha_logo),
+        painter = painterResource(id = R.drawable.basiqa_logo),
         contentDescription = "شعار باسقة",
         modifier = modifier
             .size(size)
-            .testTag("waha_palm_tree_emblem"),
+            .testTag("basiqa_palm_tree_emblem"),
         contentScale = ContentScale.Fit
     )
 }
@@ -114,7 +114,7 @@ fun DriverRoleIcon(modifier: Modifier = Modifier, size: Dp = 48.dp) {
  * Waha Brand Logo with official logo image
  */
 @Composable
-fun WahaLogo(
+fun basiqaLogo(
     modifier: Modifier = Modifier,
     textColor: Color = OasisPrimary,
     iconColor: Color = OasisPrimary,
@@ -124,22 +124,22 @@ fun WahaLogo(
     if (showText) {
         // Full official logo with palm tree and text باسقة
         Image(
-            painter = painterResource(id = R.drawable.waha_logo),
+            painter = painterResource(id = R.drawable.basiqa_logo),
             contentDescription = "شعار باسقة",
             modifier = modifier
                 .height(40.dp)
                 .aspectRatio(1f / 1.2f, matchHeightConstraintsFirst = true)
-                .testTag("waha_brand_logo"),
+                .testTag("basiqa_brand_logo"),
             contentScale = ContentScale.Fit
         )
     } else {
         // Emblem only
         Image(
-            painter = painterResource(id = R.drawable.waha_logo),
+            painter = painterResource(id = R.drawable_basiqa_logo),
             contentDescription = "شعار باسقة",
             modifier = modifier
                 .size(32.dp)
-                .testTag("waha_brand_logo"),
+                .testTag("basiqa_brand_logo"),
             contentScale = ContentScale.Fit
         )
     }
@@ -180,7 +180,7 @@ fun PalmWatermark(
  * Clean Top Bar for inner screens
  */
 @Composable
-fun WahaHeaderBar(
+fun basiqaHeaderBar(
     title: String? = null,
     showBack: Boolean = false,
     onBack: (() -> Unit)? = null,
@@ -191,7 +191,7 @@ fun WahaHeaderBar(
         color = OasisCardBackground,
         modifier = Modifier
             .fillMaxWidth()
-            .testTag("waha_header_bar"),
+            .testTag("basiqa_header_bar"),
         shadowElevation = 2.dp
     ) {
         Row(
@@ -233,7 +233,7 @@ fun WahaHeaderBar(
                         fontWeight = FontWeight.Bold
                     )
                 } else {
-                    WahaLogo(fontSize = 20.sp)
+                    basiqaLogo(fontSize = 20.sp)
                 }
             }
 
