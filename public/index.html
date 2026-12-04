@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>واحة • تمور الجفرة من المزرعة إلى المستهلك</title>
+  <title>باسقة • تمور الجفرة من المزرعة إلى المستهلك</title>
   
   <!-- PWA Meta Tags -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="واحة">
+  <meta name="apple-mobile-web-app-title" content="باسقة">
   <meta name="theme-color" content="#2D5A27">
   <meta name="description" content="تطبيق واحة - منظومة رقمية متكاملة لتمور الجفرة من المزرعة إلى المستهلك • جودة مضمونة • توصيل موثوق">
   
   <!-- Manifest & Icons -->
   <link rel="manifest" href="/manifest.json">
   <link rel="icon" type="image/png" href="/icon-192.png">
-  <link rel="apple-touch-icon" href="/waha_logo.png">
+  <link rel="apple-touch-icon" href="/basiqa_logo.png">
   <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" sizes="512x512" href="/icon-512.png">
 
@@ -649,15 +649,15 @@
     
     <!-- PWA Install Prompt Banner -->
     <div id="pwaBanner" class="pwa-banner" style="display: none;">
-      <span>📱 ثبّت تطبيق واحة على هاتفك ليعمل كتطبيق أصلي</span>
+      <span>📱 ثبّت تطبيق باسقة على هاتفك ليعمل كتطبيق أصلي</span>
       <button onclick="triggerPwaInstall()">تثبيت</button>
     </div>
 
     <!-- Top Header Bar -->
     <header class="header-bar">
       <div class="header-logo-container" onclick="showScreen(1)">
-        <img src="/waha_logo_transparent.png" alt="شعار واحة" class="header-logo-img">
-        <span class="header-title-text" id="headerTitle">واحة</span>
+        <img src="/basiqa_logo_transparent.png" alt="شعار باسقة" class="header-logo-img">
+        <span class="header-title-text" id="headerTitle">باسقة</span>
       </div>
       <div class="header-actions">
         <button class="icon-btn" onclick="openPosterGrid()" title="شبكة الشاشات الـ 9">
@@ -676,8 +676,8 @@
       <!-- ================= SCREEN 1: الرئيسية (Home & Role Selector) ================= -->
       <section class="screen active" id="screen1">
         <div class="hero-home">
-          <img src="/waha_logo_transparent.png" alt="واحة تمور الجفرة" class="hero-logo-large">
-          <h1 style="font-size: 26px; font-weight: 900; color: var(--primary);">واحة</h1>
+          <img src="/basiqa_logo_transparent.png" alt="واحة تمور الجفرة" class="hero-logo-large">
+          <h1 style="font-size: 26px; font-weight: 900; color: var(--primary);">باسقة</h1>
           <p class="hero-tagline">منظومة رقمية متكاملة لتمور الجفرة من المزرعة إلى المستهلك</p>
           <div style="margin-top: 10px; display: flex; justify-content: center; gap: 8px;">
             <span class="badge">🌴 85,000+ نخلة مسجلة</span>
@@ -744,7 +744,7 @@
         <div class="card" style="display: flex; gap: 14px; align-items: center;">
           <img src="/img_farmer_avatar.jpg" alt="المزارع" style="width: 72px; height: 72px; border-radius: 20px; object-fit: cover; border: 2px solid var(--primary);">
           <div>
-            <div class="badge">مزارع معتمد لدى واحة</div>
+            <div class="badge">مزارع معتمد لدى باسقة</div>
             <h2 style="font-size: 18px; font-weight: 800; margin-top: 4px;">حاج البشير الجفري</h2>
             <p style="font-size: 12px; color: var(--text-secondary);">📍 واحة ودان - منطقة الجفرة</p>
           </div>
@@ -1083,7 +1083,7 @@
 
         <div class="card" style="background: #F9F7F2; text-align: center;">
           <div style="font-size: 12px; color: var(--text-secondary);">رقم تتبع الشحنة المباشر:</div>
-          <div style="font-size: 20px; font-weight: 900; color: var(--primary); letter-spacing: 1px; margin: 4px 0;">WAHA-2026-8942</div>
+          <div style="font-size: 20px; font-weight: 900; color: var(--primary); letter-spacing: 1px; margin: 4px 0;">basiqa-2026-8942</div>
           <button class="btn" style="margin-top: 8px;" onclick="alert('جاري الاتصال بالسائق الكابتن سالم: 091-0000000')">📞 الاتصال المباشر بالسائق</button>
         </div>
       </section>
@@ -1119,7 +1119,7 @@
       <div class="sheet-content" onclick="event.stopPropagation()">
         <div class="sheet-header">
           <div style="display: flex; align-items: center; gap: 8px;">
-            <img src="/waha_logo_transparent.png" alt="واحة" style="height: 32px;">
+            <img src="/basiqa_logo_transparent.png" alt="باسقة" style="height: 32px;">
             <div>
               <h3>شبكة الشاشات الـ 9</h3>
               <div style="font-size: 11px; color: var(--text-secondary);">تطبيق واحة • منظومة كاملة من المزرعة للمستهلك</div>
@@ -1229,7 +1229,7 @@
 
     // Screen Titles
     const SCREEN_TITLES = {
-      1: "واحة",
+      1: "باسقة",
       2: "الملف الزراعي",
       3: "السجل المالي",
       4: "الحاسبة الذكية",
@@ -1401,7 +1401,7 @@
 
     function submitOrder() {
       const name = document.getElementById('custName').value;
-      alert(`🎉 شكراً لك يا ${name}! تم استلام طلبك وتأكيد الشحنة بنجاح.\nكود التتبع المباشر: WAHA-2026-8942`);
+      alert(`🎉 شكراً لك يا ${name}! تم استلام طلبك وتأكيد الشحنة بنجاح.\nكود التتبع المباشر: basiqa-2026-8942`);
       showScreen(9); // Take them to live driver tracking
     }
 
@@ -1409,7 +1409,7 @@
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('/sw.js')
-          .then((reg) => console.log('Waha ServiceWorker registered successfully:', reg.scope))
+          .then((reg) => console.log('basiqa ServiceWorker registered successfully:', reg.scope))
           .catch((err) => console.log('ServiceWorker registration error:', err));
       });
     }
