@@ -82,7 +82,7 @@ fun PosterGridSheet(
                 ) {
                     androidx.compose.foundation.Image(
                         painter = androidx.compose.ui.res.painterResource(id = com.example.R.drawable.waha_logo),
-                        contentDescription = "شعار واحة",
+                        contentDescription = "شعار باسقة",
                         modifier = Modifier
                             .height(32.dp)
                             .aspectRatio(1f / 1.2f, matchHeightConstraintsFirst = true),
@@ -96,7 +96,7 @@ fun PosterGridSheet(
                             color = OasisPrimary
                         )
                         Text(
-                            text = "تطبيق واحة • دورة كاملة من المزرعة إلى المستهلك",
+                            text = "تطبيق باسقة • دورة كاملة من المزرعة إلى المستهلك",
                             fontSize = 12.sp,
                             color = OasisTextSecondary
                         )
