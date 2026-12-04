@@ -111,7 +111,7 @@ fun DriverRoleIcon(modifier: Modifier = Modifier, size: Dp = 48.dp) {
 }
 
 /**
- * Waha Brand Logo with official logo image
+ * basiqa Brand Logo with official logo image
  */
 @Composable
 fun basiqaLogo(
@@ -267,7 +267,7 @@ fun basiqaHeaderBar(
 }
 
 /**
- * Signature Curved Top-Left Dark Green Ribbon on Waha cards
+ * Signature Curved Top-Left Dark Green Ribbon on basiqa cards
  */
 @Composable
 fun CornerRibbonAccent(
