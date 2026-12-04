@@ -44,7 +44,7 @@ enum class UserRoleSelection {
  * 100% exact reproduction of the user's reference mockup image:
  * - Clean warm ivory/cream background #F6F1EA
  * - Detailed date palm tree silhouette logo in dark oasis green #1E431D
- * - Brand title "واحة" in large bold Arabic font
+ * - Brand title "باسقة" in large bold Arabic font
  * - Subtitle "اختر نوع الدخول"
  * - 3 exact white rounded cards with 1.2dp dark green outline:
  *     1. [Green Wheat Badge]   المزارع      >
@@ -124,7 +124,7 @@ fun Screen1Home(
                     // Official Waha Logo (Palm tree above واحة text)
                     Image(
                         painter = painterResource(id = R.drawable.waha_logo),
-                        contentDescription = "شعار واحة",
+                        contentDescription = "شعار باسقة",
                         modifier = Modifier
                             .height(115.dp)
                             .aspectRatio(1f / 1.2f, matchHeightConstraintsFirst = true)
@@ -251,7 +251,7 @@ fun Screen1Home(
             onDismissRequest = { showSignUpDialog = false },
             title = {
                 Text(
-                    text = "إنشاء حساب جديد في واحة",
+                    text = "إنشاء حساب جديد في باسقة",
                     fontWeight = FontWeight.Bold,
                     color = OasisPrimary
                 )
@@ -265,7 +265,7 @@ fun Screen1Home(
                                 UserRoleSelection.CONSUMER -> "مستهلك"
                                 UserRoleSelection.DRIVER -> "سائق"
                             }
-                        }) للمتابعة إلى واحة.",
+                        }) للمتابعة إلى باسقة.",
                         fontSize = 14.sp,
                         color = OasisPrimary
                     )
