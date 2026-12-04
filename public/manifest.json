@@ -1,7 +1,7 @@
 {
-  "name": "واحة",
-  "short_name": "واحة",
-  "description": "تطبيق واحة - منظومة رقمية متكاملة لتمور الجفرة من المزرعة إلى المستهلك",
+  "name": "باسقة",
+  "short_name": "باسقة",
+  "description": "تطبيق باسقة - منظومة رقمية متكاملة لتمور الجفرة من المزرعة إلى المستهلك",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -25,7 +25,7 @@
       "purpose": "any maskable"
     },
     {
-      "src": "/waha_logo.png",
+      "src": "/basiqa_logo.png",
       "sizes": "506x732",
       "type": "image/png",
       "purpose": "any"
