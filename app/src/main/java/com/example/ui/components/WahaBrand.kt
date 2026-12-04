@@ -31,9 +31,9 @@ import com.example.R
 import com.example.ui.theme.*
 
 /**
- * Official Waha Logo with Palm Tree above Arabic text واحة
- * Using the authentic official logo asset (assets/logo/waha_logo.png / R.drawable.waha_logo)
- * - Aspect ratio 1:1.2 (palm tree above text واحة), centered
+ * Official Waha Logo with Palm Tree above Arabic text باسقة
+ * Using the authentic official logo asset (assets/logo/waha_logo.png / R.drawable.basiqa_logo)
+ * - Aspect ratio 1:1.2 (palm tree above text باسقة), centered
  * - Original colors #2D5A27 dark green
  * - Transparent background
  */
@@ -44,7 +44,7 @@ fun WahaOfficialLogo(
 ) {
     Image(
         painter = painterResource(id = R.drawable.waha_logo),
-        contentDescription = "شعار واحة",
+        contentDescription = "شعار باسقة",
         modifier = modifier
             .height(height)
             .aspectRatio(1f / 1.2f, matchHeightConstraintsFirst = true)
@@ -66,7 +66,7 @@ fun WahaPalmIcon(
 ) {
     Image(
         painter = painterResource(id = R.drawable.waha_logo),
-        contentDescription = "شعار واحة",
+        contentDescription = "شعار باسقة",
         modifier = modifier
             .size(size)
             .testTag("waha_palm_tree_emblem"),
@@ -122,10 +122,10 @@ fun WahaLogo(
     fontSize: TextUnit = 22.sp
 ) {
     if (showText) {
-        // Full official logo with palm tree and text واحة
+        // Full official logo with palm tree and text باسقة
         Image(
             painter = painterResource(id = R.drawable.waha_logo),
-            contentDescription = "شعار واحة",
+            contentDescription = "شعار باسقة",
             modifier = modifier
                 .height(40.dp)
                 .aspectRatio(1f / 1.2f, matchHeightConstraintsFirst = true)
@@ -136,7 +136,7 @@ fun WahaLogo(
         // Emblem only
         Image(
             painter = painterResource(id = R.drawable.waha_logo),
-            contentDescription = "شعار واحة",
+            contentDescription = "شعار باسقة",
             modifier = modifier
                 .size(32.dp)
                 .testTag("waha_brand_logo"),
